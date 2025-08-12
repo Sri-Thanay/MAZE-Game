@@ -1,0 +1,53 @@
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Maze Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="gradient"></div>
+<div id="page">
+  <div id="Message-Container">
+    <div id="message">
+      <h1>Congratulations!</h1>
+      <p>You are done.</p>
+      <p id="moves"></p>
+      <p id="timeTaken"></p>
+      <input id="okBtn" type="button" onclick="toggleVisablity('Message-Container')" value="Play Again" />
+    </div>
+  </div>
+  <div id="menu">
+    <div class="custom-select">
+      <select id="diffSelect">
+        <option value="10">Easy</option>
+        <option value="15">Medium</option>
+        <option value="25">Hard</option>
+        <option value="38">Very Hard</option>
+      </select>
+    </div>
+    <input id="startMazeBtn" type="button" onclick="makeMaze()" value="Start" />
+    <input id="tiltToggleBtn" type="button" onclick="toggleTiltMode()" value="Tilt Off" />
+  </div>
+  <div id="view">
+    <div id="mazeContainer">
+      <canvas id="mazeCanvas" class="border" height="1100" width="1100"></canvas>
+    </div>
+  </div>
+
+  <div id="spriteButtonContainer">
+    <button id="spriteBtn" onclick="openSpriteSetDropdown()">Player</button>
+    <!-- Hidden dropdown for selecting sprite set -->
+    <select id="spriteSetSelect" onchange="changeSpriteSet(this.value)" style="display:none;">
+      <option value="default">Default</option>
+      <option value="set1">Set 1</option>
+      <option value="set2">Set 2</option>
+      <option value="set3">Set 3</option>
+    </select>
+  </div>
+
+</div>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery.touchswipe/1.6.18/jquery.touchSwipe.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
